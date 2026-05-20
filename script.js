@@ -1,71 +1,55 @@
-let personagem = [];
+let produtos = [];
+let soma = 0;
 
-
-for (let i = 0; i < 1; i++) {
+for (let i = 0; i < 5; i++) {
     let nome;
-
+  
 
     while (true){
-        nome = prompt("Digite o nome do personagem:");
+        nome = prompt("Digite o nome do produto:");
 
 
     // trim remove os espaços em branco da variável
         if (nome.trim() == "") {
-            alert("nome invalido");
+            alert("nome do produto invalido");
      }else {
         break; // vai "brecar" o looping
      }
     }
        
-   let obra;
+   let preco;
 
     while (true){
-        obra = prompt("Digite o nome da obra que o personagem faz parte:");
+        preco = Number(prompt("Digite o preço do produto:"));
 
 
-    // trim remove os espaços em branco da variável
-        if (obra.trim() == "") {
-            alert("obra inválida");
-     }else {
-        break; // vai "brecar" o looping
-     }
-    }
-   
-   let tipoObra;
-
-    while (true){
-        tipoObra = prompt("Qual o tipo da obra?(filme, série, jogo)");
-
-
-    // trim remove os espaços em branco da variável
-        if (tipoObra.trim() == "") {
-            alert("Tipo da obra inválido");
+    // isNan verifica se um caractere é um número
+        if (isNaN(preco)) {
+            alert("Isso não é um preço válido");
      }else {
         break; // vai "brecar" o looping
      }
     }
 
-
-    personagem[i] = {
-        personagemNome: nome,
-        personagemObra: obra,
-        personagemTipo: tipoObra
+    produtos[i] = {
+        produtoNome: nome,
+        produtoPreco: preco,
+    
     }
 }
+
 
 
 // \n quebra de linha no alert
-let mensagem = "=== PERSONAGEM ===\n\n";
+let mensagem = "=== Produtos ===\n\n";
 
 
-for (let i = 0; i < personagem.length; i++) {
-    mensagem += "Nome do personagem: "+personagem[i].personagemNome + "\n";
-    mensagem += "------------------\n";
-    mensagem += "Obra do personagem: "+personagem[i].personagemObra + "\n";
-    mensagem += "------------------\n";
-    mensagem += "Tipo da obra do personagem: "+personagem[i].personagemTipo + "\n";
-  
-
+for (let i = 0; i < produtos.length; i++) {
+    mensagem += "Nome do produto: "+produtos[i].produtoNome + "\n";
+    mensagem += "Preço do produto: "+produtos[i].produtoPreco + "\n";
+    mensagem += "------------------------\n";
+    soma += produtos[i].produtoPreco;
 
 }
+mensagem += "Soma dos preços: R$" + soma.toFixed(2) + "\n";
 alert(mensagem);
