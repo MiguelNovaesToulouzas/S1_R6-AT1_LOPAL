@@ -38,18 +38,21 @@ for (let i = 0; i < 5; i++) {
     }
 }
 
+let produtomaisCaro = produtos[0];
 
-
-// \n quebra de linha no alert
-let mensagem = "=== Produtos ===\n\n";
-
-
-for (let i = 0; i < produtos.length; i++) {
-    mensagem += "Nome do produto: "+produtos[i].produtoNome + "\n";
-    mensagem += "Preço do produto: "+produtos[i].produtoPreco + "\n";
-    mensagem += "------------------------\n";
-    soma += produtos[i].produtoPreco;
-
+for (let i = 1; i < produtos.length; i++) {
+    if (produtos[i].produtoPreco > produtomaisCaro.produtoPreco) {
+        produtomaisCaro = produtos[i];
+    }
 }
-mensagem += "Soma dos preços: R$" + soma.toFixed(2) + "\n";
-alert(mensagem);
+
+let produtomaisBarato = produtos[0];
+
+for (let i = 1; i < produtos.length; i++) {
+    if (produtos[i].produtoPreco < produtomaisBarato.produtoPreco) {
+        produtomaisBarato = produtos[i];
+    }
+}
+
+alert("O produto mais caro é: " + produtomaisCaro.produtoNome + " com o preço de R$" + produtomaisCaro.produtoPreco.toFixed(2));
+alert("O produto mais barato é: " + produtomaisBarato.produtoNome + " com o preço de R$" + produtomaisBarato.produtoPreco.toFixed(2));
